@@ -1,0 +1,24 @@
+{
+  "id": "ai-documentation-workflow",
+  "title": "Use Context7 or GitMCP for up-to-date documentation",
+  "category": "high",
+  "severity": "warn",
+  "priority": 750,
+  "applies_to": ["file_write", "file_edit", "task_planning"],
+  "predicate": "runtime.governance.predicates:ai_documentation_workflow",
+  "remediation": "Add 'use context7' or 'use gitmcp' to your prompt before generating code.",
+  "conditions": {
+    "requires_mcp_check": true,
+    "tools": ["context7", "gitmcp", "notebooklm"]
+  },
+  "workflows": {
+    "research": "notebooklm",
+    "code": "context7 or gitmcp"
+  },
+  "examples": {
+    "correct": "use context7 for Next.js 15 APIs",
+    "correct_gitmcp": "use gitmcp for Hono framework",
+    "incorrect": "I'll use my knowledge of Next.js for this"
+  }
+}
+}
